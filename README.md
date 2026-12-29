@@ -1,6 +1,6 @@
 # StrataC++ Engine
 
-> **Deprecated and archived.** Development of StrataC++ Engine ended about a month ago, when Canyon Lake Labs moved to the Godot-based [VersatileVX Engine](https://github.com/Canyon-Lake-Labs/VersatileVXEngine). This repository is kept for historical reference and old releases. **We do not accept pull requests, issues, or bug reports.**
+> **Deprecated and archived.** Development of StrataC++ Engine ended about a month ago, when Canyon Lake Labs moved to the Godot-based [VersatileVX Engine](https://versatilevxengine.canyonlakelabs.com/). This repository is kept for historical reference and old releases. **We do not accept pull requests, issues, or bug reports.**
 
 StrataC++ Engine is the original native C++20 game engine and editor from Canyon Lake Labs, built on OpenGL 3.3, GLFW, Dear ImGui, Lua 5.4 and OpenAL. It was developed from **0.1.0 through 0.3.13** before the Godot transition.
 
@@ -46,4 +46,4 @@ The original StrataC++ Engine code is licensed under the **Canyon Lake Labs Reci
 - **Deprecated:** about a month ago (December 2026).
 - **Pull requests:** not accepted.
 - **Issues / bug reports:** not accepted.
-- **Successor:** [VersatileVX Engine](https://github.com/Canyon-Lake-Labs/VersatileVXEngine).
+- **Successor:** [VersatileVX Engine](https://versatilevxengine.canyonlakelabs.com/).
