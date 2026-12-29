@@ -1,3 +1,0 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-DST-A3C-1.0
-// Windows executable icon resource for Strata Engine.
-IDI_STRATA_ICON ICON "@STRATA_ICON_PATH@"

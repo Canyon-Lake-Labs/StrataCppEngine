@@ -1,75 +1,49 @@
 # StrataC++ Engine
 
-![Strata Engine by Canyon Lake Labs](Resources/Branding/strata-banner.svg)
+> **Deprecated and archived.** Development of StrataC++ Engine ended about a month ago, when Canyon Lake Labs moved to the Godot-based [VersatileVX Engine](https://github.com/Canyon-Lake-Labs/VersatileVXEngine). This repository is kept for historical reference and old releases. **We do not accept pull requests, issues, or bug reports.**
 
-Strata Engine is a native C++20 game engine and editor from Canyon Lake Labs. It uses OpenGL 3.3, GLFW, Dear ImGui, Lua 5.4, OpenAL and a Box3D-inspired custom rigid-body solver.
+StrataC++ Engine is the original native C++20 game engine and editor from Canyon Lake Labs, built on OpenGL 3.3, GLFW, Dear ImGui, Lua 5.4 and OpenAL. It was developed from **0.1.0 through 0.3.13** before the Godot transition.
 
-Version 0.3.13 is the current release. [Development status](DEVELOPMENT_STATUS.md) lists what works and what still needs work.
+## Select a version branch
 
-## Screenshots
+`main` only contains this information page and the license. The engine source for each release is on its own branch. Click the **branch selector** on GitHub (the dropdown that says `main`) or use `git checkout <branch>` locally, then pick a version:
 
-![Strata Editor, Test Chamber](docs/images/editor-phase1.png)
+| Version | Branch | Release |
+|---|---|---|
+| 0.1.0 | [`v0.1.0`](../../tree/v0.1.0) | [Release](../../releases/tag/v0.1.0) |
+| 0.2.0 | [`v0.2.0`](../../tree/v0.2.0) | [Release](../../releases/tag/v0.2.0) |
+| 0.2.1 | [`v0.2.1`](../../tree/v0.2.1) | [Release](../../releases/tag/v0.2.1) |
+| 0.2.2 | [`v0.2.2`](../../tree/v0.2.2) | [Release](../../releases/tag/v0.2.2) |
+| 0.2.3 | [`v0.2.3`](../../tree/v0.2.3) | [Release](../../releases/tag/v0.2.3) |
+| 0.2.4 | [`v0.2.4`](../../tree/v0.2.4) | [Release](../../releases/tag/v0.2.4) |
+| 0.2.5 | [`v0.2.5`](../../tree/v0.2.5) | [Release](../../releases/tag/v0.2.5) |
+| 0.2.6 | [`v0.2.6`](../../tree/v0.2.6) | [Release](../../releases/tag/v0.2.6) |
+| 0.2.7 | [`v0.2.7`](../../tree/v0.2.7) | [Release](../../releases/tag/v0.2.7) |
+| 0.2.8 | [`v0.2.8`](../../tree/v0.2.8) | [Release](../../releases/tag/v0.2.8) |
+| 0.3.0 | [`v0.3.0`](../../tree/v0.3.0) | [Release](../../releases/tag/v0.3.0) |
+| 0.3.1 | [`v0.3.1`](../../tree/v0.3.1) | [Release](../../releases/tag/v0.3.1) |
+| 0.3.2 | [`v0.3.2`](../../tree/v0.3.2) | [Release](../../releases/tag/v0.3.2) |
+| 0.3.3 | [`v0.3.3`](../../tree/v0.3.3) | [Release](../../releases/tag/v0.3.3) |
+| 0.3.4 | [`v0.3.4`](../../tree/v0.3.4) | [Release](../../releases/tag/v0.3.4) |
+| 0.3.5 | [`v0.3.5`](../../tree/v0.3.5) | [Release](../../releases/tag/v0.3.5) |
+| 0.3.6 | [`v0.3.6`](../../tree/v0.3.6) | [Release](../../releases/tag/v0.3.6) |
+| 0.3.7 | [`v0.3.7`](../../tree/v0.3.7) | [Release](../../releases/tag/v0.3.7) |
+| 0.3.8 | [`v0.3.8`](../../tree/v0.3.8) | [Release](../../releases/tag/v0.3.8) |
+| 0.3.9 | [`v0.3.9`](../../tree/v0.3.9) | [Release](../../releases/tag/v0.3.9) |
+| 0.3.10 | [`v0.3.10`](../../tree/v0.3.10) | [Release](../../releases/tag/v0.3.10) |
+| 0.3.11 | [`v0.3.11`](../../tree/v0.3.11) | [Release](../../releases/tag/v0.3.11) |
+| 0.3.12 | [`v0.3.12`](../../tree/v0.3.12) | [Release](../../releases/tag/v0.3.12) |
+| 0.3.13 | [`v0.3.13`](../../tree/v0.3.13) | [Release](../../releases/tag/v0.3.13) |
 
-*Captured before auto-selection was added, which is why the Inspector is empty. Rendered with Mesa software OpenGL.*
-
-![Strata Editor with the Sun selected](docs/images/editor-phase1-selection.png)
-
-*The Sun selected after opening the Test Chamber. The Inspector shows its transform and light settings.*
-
-## Build
-
-```sh
-cmake -S . -B build-make -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug \
-  -DSTRATA_DEPS_DIR=/mnt/cll-storage-2/strata-deps/prefix \
-  -DCMAKE_LIBRARY_PATH='/mnt/cll-storage-2/strata-deps/shared-libs;/mnt/cll-storage-2/strata-deps/prefix/usr/lib/x86_64-linux-gnu' \
-  -DCMAKE_INCLUDE_PATH=/mnt/cll-storage-2/strata-deps/prefix/usr/include
-cmake --build build-make -j4
-```
-
-Those dependency flags are for this machine, where the X11 and GL development files sit in `strata-deps`. On a normal desktop with `libx11-dev` and `libgl-dev`, leave them out. `cmake --preset linux-debug` and `cmake --build --preset linux-debug` also work here.
-
-See [Linux build](docs/build-linux.md) and [Windows build](docs/build-windows.md). Windows MSVC and MinGW compile jobs pass in CI and produce a portable zip plus an NSIS installer. The Windows runtime has not been executed on Windows hardware.
-
-## Export a project
-
-In the editor, use **Build > Export Standalone...** or **Build & Run**. From a terminal:
-
-```sh
-StrataEditor --export-project <project.strataproj> <destination> [player]
-```
-
-The export contains the project, `Assets/`, the player, `run.sh` and `run.bat`. It runs without the editor. Details are in [verification](docs/verification.md).
-
-## Run
-
-```sh
-./build-make/StrataEditor [project.strataproj] [--play] [--frames N] [--screenshot out.png]
-./build-make/StrataPlayer <project.strataproj | scene.strscene> [--frames N] [--no-splash] [--no-menu]
-./build-make/StrataTests
-```
-
-Templates: Empty, Basic 3D, First-Person Prototype, Third-Person Prototype, and Strata Test Chamber. You can open `Templates/test_chamber/test_chamber.strataproj` directly or create a project from the start screen.
-
-## Player presentation
-
-For projects, StrataPlayer shows an optional splash and a main menu (Continue, New Game, Load Game, Chapters, Settings, Credits, Quit) over a live scene. Esc pauses and F5 quicksaves into `<project>/Saves/*.strsave`. Everything is configured by the optional `presentation` block in the project file; see [Runtime](docs/runtime.md#player-presentation). The editor does not show the splash or menu. The main menu, New Game and pause overlay were click-tested on Linux; see [Test results](docs/verification.md).
-
-## Player movement
-
-The First-Person and Third-Person templates use the native `CharacterController`, a capsule with stairs, slopes, coyote time, jump buffering and six camera modes. Turn on its debug view with **Show Debug** in the Inspector, **Debug > Controller Debug (all)**, or `cl_showcontroller` in the StrataPlayer console (`` ` ``). See [Runtime](docs/runtime.md#character-controller).
-
-## Editor highlights
-
-Hierarchy folders, a Ctrl+Shift+P command palette, simple `.strprefab` prefabs (plain copies, no overrides), real rotation-ring dragging with snapping and Undo/Redo, View > Quality and Render Settings, spot-light shadows, and an original procedural shotgun on weapon slot 3. A floating Viewport Tools palette holds the transform/tool controls, and Alt while dragging a Scale handle scales uniformly. Selected objects get an orange rim, and meshes can be marked Double Sided. Gameplay input is gated to the focused Game View, WASD is view-relative, RMB captures the cursor in the Scene Editor viewport, and weapons are defined by `.strweapon` project assets. See [Editor](docs/editor.md).
-
-## Docs
-
-[Contributors](CONTRIBUTORS.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [SDK plan](SDK.md) · [Branding](docs/branding.md) · [Changelog](CHANGELOG.md) · [Test results](docs/verification.md) · [Editor](docs/editor.md) · [Project format](docs/project.md) · [Scripting](docs/scripting.md) · [Runtime](docs/runtime.md)
-
-## Contributors
-
-**Discovore** ([@discovore](https://github.com/discovore)) and Canyon Lake Labs. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+The latest C++ engine version before the Godot transition is **0.3.13**.
 
 ## License
 
-The original code uses the [Canyon Lake Labs Reciprocal License, Distribution Trigger (CLL-RCP-DST-A3C-1.0)](LICENSE), also published at <https://licenses.canyonlakelabs.com/text/LICENSE-CLL-RCP-DST-A3C-1.0.txt>. You may use, copy, edit and distribute the Work and Modified Works, including commercially; when you distribute a binary or Modified Work you must provide Complete Corresponding Source, license it under the same license, keep notices, mark edits and include a copy of the license. Scope is defined in [NOTICE.md](NOTICE.md) and ownership in [COPYRIGHT.md](COPYRIGHT.md). Third-party code keeps its own licenses: [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) and [LICENSE-NOTICES.md](LICENSE-NOTICES.md).
+The original StrataC++ Engine code is licensed under the **Canyon Lake Labs Reciprocal License, Distribution Trigger (CLL-RCP-DST-A3C-1.0)**. The full text is in [LICENSE](LICENSE) and at <https://licenses.canyonlakelabs.com/text/LICENSE-CLL-RCP-DST-A3C-1.0.txt>. Third-party components keep their own licenses; each version branch has the full third-party notices.
+
+## Status
+
+- **Deprecated:** about a month ago (December 2026).
+- **Pull requests:** not accepted.
+- **Issues / bug reports:** not accepted.
+- **Successor:** [VersatileVX Engine](https://github.com/Canyon-Lake-Labs/VersatileVXEngine).
