@@ -46,4 +46,4 @@ The original StrataC++ Engine code is licensed under the **Canyon Lake Labs Reci
 - **Deprecated:** about a month ago (December 2026).
 - **Pull requests:** not accepted.
 - **Issues / bug reports:** not accepted.
-- **Successor:** [VersatileVX Engine](https://versatilevxengine.canyonlakelabs.com/).
+- **Successor:** [VersatileVX Engine](https://versatilevxengine.canyonlakelabs.com/). That is the website URL; the successor's source is private and locked down.
